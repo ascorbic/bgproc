@@ -45,9 +45,9 @@ export function detectPorts(pid: number): number[] {
     for (const line of output.split("\n")) {
       // Format: COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME
       // NAME is like *:3000 or 127.0.0.1:3000 or [::1]:3000
-      const match = line.match(/:(\d+)\s+\(LISTEN\)/);
-      if (match) {
-        ports.push(parseInt(match[1], 10));
+      const port = line.match(/:(\d+)\s+\(LISTEN\)/)?.[1];
+      if (port !== undefined) {
+        ports.push(parseInt(port, 10));
       }
     }
     return [...new Set(ports)].sort((a, b) => a - b); // dedupe and sort ascending
