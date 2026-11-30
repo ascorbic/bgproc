@@ -1,4 +1,5 @@
 import { defineCommand, runMain } from "citty";
+import pkg from "../package.json" with { type: "json" };
 import { startCommand } from "./commands/start.js";
 import { statusCommand } from "./commands/status.js";
 import { logsCommand } from "./commands/logs.js";
@@ -10,7 +11,7 @@ import { restartCommand } from "./commands/restart.js";
 const main = defineCommand({
   meta: {
     name: "bgproc",
-    version: "0.1.0",
+    version: pkg.version,
     description: "Simple process manager for agents. All commands output JSON to stdout.\nExample: bgproc start -n myserver -- npm run dev",
   },
   subCommands: {
