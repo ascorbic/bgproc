@@ -5,7 +5,7 @@ import { join } from "node:path";
 /**
  * Validate process name to prevent path traversal and code injection
  */
-export function validateName(name: string): void {
+export function validateName(name: string | undefined): asserts name is string {
   if (!name) {
     throw new Error("Process name required");
   }
